@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Portfolio Átomo - Marcos</title>
+    <link rel="stylesheet" href="atomo.css">
+</head>
+<body>
+
+    <div class="atom-wrapper">
+        <div class="nucleus">
+            <img src="fotomarcos.jpg" alt="Marcos">
+            <div class="nucleus-glow"></div>
+        </div>
+
+        <svg viewBox="0 0 600 600" class="atom-svg">
+            <defs>
+                <path id="pathBase" d="M300,300 m-240,0 a240,100 0 1,1 480,0 a240,100 0 1,1 -480,0"/>
+            </defs>
+
+            <use href="#pathBase" class="orbit-line" />
+            <g class="orbit-group">
+                <foreignObject width="60" height="60">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" class="tech-logo">
+                </foreignObject>
+                <animateMotion dur="15s" repeatCount="indefinite"><mpath href="#pathBase"/></animateMotion>
+            </g>
+            <g class="orbit-group">
+                <foreignObject width="60" height="60">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" class="tech-logo">
+                </foreignObject>
+                <animateMotion dur="13s" begin="-7.5s" repeatCount="indefinite"><mpath href="#pathBase"/></animateMotion>
+            </g>
+
+            <g transform="rotate(45 300 300)">
+                <use href="#pathBase" class="orbit-line" />
+                <g class="orbit-group">
+                    <foreignObject width="60" height="60">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="tech-logo">
+                    </foreignObject>
+                    <animateMotion dur="12s" repeatCount="indefinite"><mpath href="#pathBase"/></animateMotion>
+                </g>
+                <g class="orbit-group">
+                    <foreignObject width="60" height="60">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" class="tech-logo">
+                    </foreignObject>
+                    <animateMotion dur="15s" begin="-10s" repeatCount="indefinite"><mpath href="#pathBase"/></animateMotion>
+                </g>
+            </g>
+
+            <g transform="rotate(90 300 300)">
+                <use href="#pathBase" class="orbit-line" />
+                <g class="orbit-group">
+                    <foreignObject width="60" height="60">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" class="tech-logo">
+                    </foreignObject>
+                    <animateMotion dur="14s" repeatCount="indefinite"><mpath href="#pathBase"/></animateMotion>
+                </g>
+                <g class="orbit-group">
+                    <foreignObject width="60" height="60">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" class="tech-logo">
+                    </foreignObject>
+                    <animateMotion dur="11s" begin="-12.5s" repeatCount="indefinite"><mpath href="#pathBase"/></animateMotion>
+                </g>
+            </g>
+
+            <g transform="rotate(135 300 300)">
+                <use href="#pathBase" class="orbit-line" />
+                <g class="orbit-group">
+                    <foreignObject width="60" height="60">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" class="tech-logo">
+                    </foreignObject>
+                    <animateMotion dur="12s" repeatCount="indefinite"><mpath href="#pathBase"/></animateMotion>
+                </g>
+            </g>
+        </svg>
+    </div>
+
+</body>
+</html>

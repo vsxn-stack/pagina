@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bienvenidos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="atomo.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Desplazamiento suave nativo */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden; 
+            background-color: black;
+        }
+        canvas {
+            position: fixed; 
+            top: 0;
+            left: 0;
+            display: none;
+            z-index: -1; 
+        }
+
+        /* CORRECCIÓN BARRA LATERAL E INICIO */
+        #portfolio-section {
+            scroll-behavior: smooth;
+            scroll-padding-top: 0 !important;
+        }
+
+        #inicio {
+            scroll-margin-top: 0 !important;
+            padding-top: 0 !important;
+            margin-top: 0 !important;
+        }
+
+        /* AJUSTES PARA SECCIONES */
+        #sobre-mi, #proyectos, #contacto {
+            scroll-margin-top: 80px;
+            padding: 80px 10%;
+            color: white;
+            font-family: sans-serif;
+            background: transparent;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            border-left: 5px solid #00d2ff;
+            padding-left: 15px;
+            margin-bottom: 50px;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .info-card {
+            background: rgba(10, 20, 40, 0.6);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #1a3a5a;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .info-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 4px;
+            background: #007bff;
+            box-shadow: 0 0 15px #007bff;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .info-card h3 {
+            color: #00d2ff;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-card p {
+            color: #d1d1d1;
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        /* --- ESTILOS DE TUS PROYECTOS --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background: rgba(10, 20, 40, 0.8);
+            border: 1px solid #1a3a5a;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            border-color: #00d2ff;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .project-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .project-card:hover .project-img img {
+            transform: scale(1.1);
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h3 {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-family: sans-serif;
+        }
+
+        .project-info p {
+            color: #ccc;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .tag {
+            color: #00d2ff; 
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* --- HABILIDADES TÉCNICAS --- */
+        .skills-container {
+            background: rgba(15, 25, 45, 0.4);
+            border: 1px solid #1a3a5a;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .skills-title {
+            color: #00d2ff;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            display: inline-block;
+            position: relative;
+        }
+
+        .skills-title::after {
+            content: "";
+            display: block;
+            width: 60%;
+            height: 2px;
+            background: #00d2ff;
+            margin: 10px auto 0;
+        }
+
+        .skills-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: nowrap;
+            gap: 30px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .skill-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+            width: 90px;
+        }
+
+        .skill-item img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .skill-item:hover img {
+            transform: scale(1.2);
+            filter: drop-shadow(0 0 10px #00d2ff);
+        }
+
+        .skill-item span {
+            font-size: 0.85rem;
+            color: white;
+            white-space: nowrap;
+        }
+
+        .skills-grid::-webkit-scrollbar {
+            height: 4px;
+        }
+        .skills-grid::-webkit-scrollbar-thumb {
+            background: #1a3a5a;
+            border-radius: 10px;
+        }
+
+        /* --- AJUSTES CONTACTO --- */
+        .contacto-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 50px;
+            align-items: flex-start;
+        }
+
+        .contacto-info {
+            flex: 1;
+            padding-top: 40px; 
+        }
+
+        .contacto-info p {
+            color: #d1d1d1;
+            line-height: 1.6;
+            margin-top: 20px;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+            font-family: sans-serif;
+            font-style: normal;
+        }
+
+        .social-links-contacto {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links-contacto i {
+            color: white;
+            font-size: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .social-links-contacto i:hover {
+            background: #00d2ff;
+            transform: translateY(-5px);
+        }
+
+        .contacto-form-card {
+            flex: 1;
+            background: rgba(20, 30, 48, 0.5);
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid #1a3a5a;
+            margin-top: -30px;
+            margin-left: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #ccc;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05); 
+            border: 1px solid #1a3a5a;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            border-color: #00d2ff;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-enviar {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(90deg, #00d2ff, #0056b3);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-enviar:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+        }
+
+        /* --- NUEVOS ESTILOS FOOTER --- */
+        .main-footer {
+            background-color: #050a14;
+            padding: 50px 0;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 50px;
+        }
+
+        .footer-social-icons {
+            display: flex;
+            gap: 25px;
+        }
+
+        .footer-social-icons a {
+            color: white;
+            font-size: 1.4rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .footer-social-icons a:hover {
+            color: #00d2ff;
+            transform: scale(1.2);
+        }
+
+        .footer-nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        .footer-nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 0.95rem;
+            text-transform: capitalize;
+            transition: 0.3s;
+        }
+
+        .footer-nav a:hover {
+            color: #00d2ff;
+        }
+
+        .footer-copyright {
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        /* --- ESTILOS PARA EL MODAL DE CONFIRMACIÓN --- */
+        #modal-confirmacion {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        #modal-confirmacion.show {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .confirm-content {
+            background-color: #2b4cc4;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            max-width: 350px;
+            transform: scale(0.5);
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #modal-confirmacion.show .confirm-content {
+            transform: scale(1);
+        }
+
+        .check-icon-anim {
+            width: 70px;
+            height: 70px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            color: #2b4cc4;
+            font-size: 2.5rem;
+        }
+
+        .confirm-content h3 { font-size: 1.6rem; margin-bottom: 10px; font-family: sans-serif; }
+        .confirm-content p { font-size: 1rem; opacity: 0.9; line-height: 1.4; }
+
+        @media (max-width: 768px) {
+            .contacto-container {
+                flex-direction: column;
+            }
+            .contacto-form-card {
+                margin-left: 0;
+                margin-top: 20px;
+                width: 100%;
+            }
+            .footer-nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="toast" class="success-toast">
+        <i class="fas fa-check-circle"></i> Usuario registrado con éxito
+    </div>
+    <div id="toast-error" class="error-toast">
+        <i class="fas fa-exclamation-circle"></i> Usuario existente, intenta de otra manera
+    </div>
+
+    <div class="login-container" id="login-ui" style="display: none;">
+        <div class="menu-top-container">
+            <button id="btn-inicio" class="btn-interactivo">Inicio</button>
+            <button id="btn-login" class="btn-interactivo" onclick="abrirModal()">Login</button>
+        </div>
+    </div>
+
+    <section id="portfolio-section" style="display: none;">
+        <nav class="portfolio-nav">
+            <h1 class="titulo-web">
+                <span class="palabra-pag">PAG</span> VSXN
+            </h1>
+            <div class="nav-links">
+                <a href="#portfolio-section" id="link-inicio" class="active">inicio</a> 
+                <a href="#sobre-mi" id="nav-sobre-mi">Sobre Mi</a>
+                <a href="#proyectos" id="nav-proyectos">Proyectos</a>
+                <a href="#contacto" id="nav-contacto">Contacto</a>
+            </div>
+            <div class="social-icons-top">
+    <a href="https://github.com/vsxn-stack" target="_blank" style="color:inherit;"><i class="fab fa-github"></i></a>
+    <a href="https://chat.whatsapp.com/Bis4okLGYPe6MmDAlY8Lm4" target="_blank" style="color:inherit;"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://acortar.link/8jbZaU" target="_blank" style="color:inherit;"><i class="fab fa-instagram"></i></a>
+</div>
+</nav>
+
+<div class="portfolio-content" id="inicio">
+    <div class="hero-text">
+        <p class="greeting">Hola Mundo Soy Marcos</p>
+        <h1>
+            <span class="bold-text">Ingeniero en</span>
+            <span class="handwritten-part">Sistemas y</span>
+            <span class="bold-text cyan-text">Desarrollador WEB</span>
+        </h1>
+        <p class="description">Apasionado por crear soluciones digitales innovadoras y funcionales que impactan positivamente al usuario final</p>
+        
+        <a href="CurriculumVitaemarcosmeza.pdf_2024_7_16.pdf.pdf" download="CV_Marcos_Meza.pdf" class="btn-cv" style="text-decoration: none; display: inline-block;"> 
+            Descargar CV
+        </a>
+
+        <div class="footer-socials">
+            <a href="https://www.facebook.com/marcos.elias.meza.robles/" target="_blank" style="color:inherit; text-decoration:none;">
+                <i class="fab fa-facebook"></i>
+            </a>
+            <a href="https://www.tiktok.com/@marcosmezarobles?is_from_webapp=1&sender_device=pc" target="_blank" style="color:inherit; text-decoration:none;">
+                <i class="fab fa-tiktok"></i>
+            </a>
+            <a href="https://chat.whatsapp.com/Bis4okLGYPe6MmDAlY8Lm4" target="_blank" style="color:inherit; text-decoration:none;">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://discord.com/users/1002677586654142605" target="_blank" style="color:inherit; text-decoration:none;">
+                <i class="fab fa-discord"></i>
+            </a>
+            <a href="https://github.com/vsxn-stack" target="_blank" style="color:inherit; text-decoration:none;">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://acortar.link/8jbZaU" target="_blank" style="color:inherit; text-decoration:none;">
+                <i class="fab fa-instagram"></i>
+            </a>
+        </div>
+    </div>
+
+            <div class="hero-image">
+                <div class="atom-wrapper">
+                    <div class="nucleus">
+                        <img src="fotomarcos.jpg" alt="Marcos" draggable="false">
+                        <div class="nucleus-glow"></div>
+                    </div>
+
+                    <svg viewBox="0 0 600 600" class="atom-svg">
+                        <defs>
+                            <path id="pathBase" d="M300,300 m-240,0 a240,100 0 1,1 480,0 a240,100 0 1,1 -480,0"/>
+                        </defs>
+                        <use href="#pathBase" class="orbit-line" />
+                        <g class="orbit-group">
+                            <foreignObject width="60" height="60">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" class="tech-logo">
+                            </foreignObject>
+                            <animateMotion dur="15s" repeatCount="indefinite"><mpath href="#pathBase"/></animateMotion>
+                        </g>
+                        <g class="orbit-group">
+                            <foreignObject width="60" height="60">
+                                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" class="tech-logo">
+                            </foreignObject>
+                            <animateMotion dur="13s" begin="-7.5s" repeatCount="indefinite"><mpath href="#pathBase"/></animateMotion>
+                        </g>
+                        <g transform="rotate(45 300 300)">
+                            <use href="#pathBase" class="orbit-line" />
+                            <g class="orbit-group">
+                                <foreignObject width="60" height="60">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="tech-logo">
+                                </foreignObject>
+                                <animateMotion dur="12s" repeatCount="indefinite"><mpath href="#pathBase"/></animateMotion>
+                            </g>
+                            <g class="orbit-group">
+                                <foreignObject width="60" height="60">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" class="tech-logo">
+                                </foreignObject>
+                                <animateMotion dur="15s" begin="-10s" repeatCount="indefinite"><mpath href="#pathBase"/></animateMotion>
+                            </g>
+                        </g>
+                        <g transform="rotate(90 300 300)">
+                            <use href="#pathBase" class="orbit-line" />
+                            <g class="orbit-group">
+                                <foreignObject width="60" height="60">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" class="tech-logo">
+                                </foreignObject>
+                                <animateMotion dur="14s" repeatCount="indefinite"><mpath href="#pathBase"/></animateMotion>
+                            </g>
+                            <g class="orbit-group">
+                                <foreignObject width="60" height="60">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" class="tech-logo">
+                                </foreignObject>
+                                <animateMotion dur="11s" begin="-12.5s" repeatCount="indefinite"><mpath href="#pathBase"/></animateMotion>
+                            </g>
+                        </g>
+                        <g transform="rotate(135 300 300)">
+                            <use href="#pathBase" class="orbit-line" />
+                            <g class="orbit-group">
+                                <foreignObject width="60" height="60">
+                                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" class="tech-logo">
+                                </foreignObject>
+                                <animateMotion dur="12s" repeatCount="indefinite"><mpath href="#pathBase"/></animateMotion>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <section id="sobre-mi">
+            <h2 class="section-title">Sobre Mi</h2>
+            <div class="cards-container">
+                <div class="info-card">
+                    <h3><i class="fas fa-user"></i> ¿Quién Soy?</h3>
+                    <p>Soy un ingeniero en Sistemas y Desarrollador Web altamente motivado con sólidos conocimientos en desarrollo de software y diseño de interfaces web.</p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-rocket"></i> Mi Objetivo</h3>
+                    <p>Mi objetivo es seguir aprendiendo y aplicar mis conocimientos actuales para ganar experiencia en diversas áreas como Front-end y back-end. Me apasiona crear soluciones elegantes para problemas complejos.</p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fas fa-id-badge"></i> Mi Perfil</h3>
+                    <p>Me caracterizo por mi capacidad para adaptarme rápidamente a nuevos entornos de trabajo y tecnologías, mi atención al detalle y mi compromiso con la entrega de productos de alta calidad.</p>
+                </div>
+            </div>
+
+            <div class="skills-container">
+                <h4 class="skills-title">Mis Habilidades Técnicas</h4>
+                <div class="skills-grid">
+                    <div class="skill-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML">
+                        <span>HTML</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JS">
+                        <span>JavaScript</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS">
+                        <span>CSS</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git">
+                        <span>Git</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java">
+                        <span>Java</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL">
+                        <span>MySQL</span>
+                    </div>
+                    <div class="skill-item">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+                        <span>Python</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyectos">
+    <h2 class="section-title">Mis Proyectos</h2>
+    <div class="projects-grid">
+        <div class="project-card" id="descargar-poo" style="cursor: pointer;">
+            <div class="project-img">
+                <img src="inventario.png" alt="Gestor de Inventarios">
+            </div>
+            <div class="project-info">
+                <h3>Gestor de Inventarios de maderada POO.</h3>
+                <p>Software en Java que automatiza el control de stock y reduce errores operativos mediante el paradigma de POO.</p>
+                <div class="project-tags">
+                    <span class="tag">Java, POO (Clases, Objetos y Herencia)</span>
+                    <span class="tag">IDE (NetBeans/IntelliJ)</span>
+                    <span class="tag">Gestión de arreglos de datos</span>
+                </div>
+            </div>
+        </div>
+
+                <div class="project-card" id="descargar-arduino" style="cursor: pointer;">
+    <div class="project-img">
+        <img src="arduino.jpg" alt="Estacionamiento Digital">
+    </div>
+    <div class="project-info">
+        <h3>Estacionamiento Digital con Arduino.</h3>
+        <p>Sistema de control de estacionamiento que usa sensores para gestionar espacios y automatizar el acceso.</p>
+        <div class="project-tags">
+            <span class="tag">Arduino Uno</span>
+            <span class="tag">Sensores IR</span>
+            <span class="tag">LCD, C++ y Wokwi</span>
+        </div>
+    </div>
+</div>
+
+               <div class="project-card" id="descargar-beklamer" style="cursor: pointer;">
+    <div class="project-img">
+        <img src="sql.png" alt="Base de Datos">
+    </div>
+    <div class="project-info">
+        <h3>Base de Datos Beklamer S.A.C.</h3>
+        <p>Diseño e implementación de una base de datos relacional para automatizar el inventario y seguridad.</p>
+        <div class="project-tags">
+            <span class="tag">SQL Server</span>
+            <span class="tag">Transact-SQL</span>
+            <span class="tag">Modelado Relacional</span>
+        </div>
+    </div>
+</div>
+            </div>
+        </section>
+
+        <section id="contacto">
+    <div class="contacto-container">
+        <div class="contacto-info">
+            <h2 class="section-title">Trabajemos Juntos</h2>
+            <p>Estoy interesado en oportunidades para colaborar en proyectos innovadores y desafiantes. Si tienes alguna propuesta, pregunta o simplemente quieres saludar, no dudes en contactarme a través del formulario o por mis redes sociales.</p>
+            
+            <div class="social-links-contacto">
+                <a href="https://www.facebook.com/marcos.elias.meza.robles/" target="_blank" style="color:inherit; text-decoration:none;">
+                    <i class="fab fa-facebook"></i>
+                </a>
+                <a href="https://www.tiktok.com/@marcosmezarobles?is_from_webapp=1&sender_device=pc" target="_blank" style="color:inherit; text-decoration:none;">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="https://chat.whatsapp.com/Bis4okLGYPe6MmDAlY8Lm4" target="_blank" style="color:inherit; text-decoration:none;">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+                <a href="https://discord.com/users/1002677586654142605" target="_blank" style="color:inherit; text-decoration:none;">
+                    <i class="fab fa-discord"></i>
+                </a>
+                <a href="https://github.com/vsxn-stack" target="_blank" style="color:inherit; text-decoration:none;">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+        </div>
+
+        <div class="contacto-form-card">
+            <form id="form-contacto">
+                <div class="form-group">
+                    <label>Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label>Correo Electrónico:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label>Mensaje:</label>
+                    <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn-enviar">Enviar Mensaje</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<footer class="main-footer">
+    <div class="footer-social-icons">
+        <a href="https://www.facebook.com/marcos.elias.meza.robles/" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.tiktok.com/@marcosmezarobles?is_from_webapp=1&sender_device=pc" target="_blank"><i class="fab fa-tiktok"></i></a>
+        <a href="https://chat.whatsapp.com/Bis4okLGYPe6MmDAlY8Lm4" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://discord.com/users/1002677586654142605" target="_blank"><i class="fab fa-discord"></i></a>
+        <a href="https://github.com/vsxn-stack" target="_blank"><i class="fab fa-github"></i></a>
+    </div>
+    <nav class="footer-nav">
+        <a href="#portfolio-section" id="btn-inicio" onclick="localStorage.removeItem('usuarioAutenticado')">inicio</a>
+        <a href="#sobre-mi">Sobre Mi</a>
+        <a href="#proyectos">Proyectos</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+    <p class="footer-copyright">
+        @2025 Marcos Meza Robles. Todos los derechos reservados
+    </p>
+</footer>
+    </section>
+
+    <div id="modal-confirmacion">
+        <div class="confirm-content">
+            <div class="check-icon-anim">
+                <i class="fas fa-check"></i>
+            </div>
+            <h3>¡Mensaje Enviado!</h3>
+            <p>Gracias por escribirme. Te responderé lo antes posible</p>
+        </div>
+    </div>
+
+    <div id="modalLogin" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="cerrarModal()">&times;</span>
+            <div class="login-box" id="login-box">
+                <div class="welcome-section">
+                    <h2>Hello, Welcome</h2>
+                    <p>Don't have an Account</p>
+                    <button class="btn-register-form" id="show-register">Register</button>
+                </div>
+                <div class="form-section">
+                    <h2>Login</h2>
+                    <div class="input-group">
+                        <input type="text" id="login-user" placeholder="Username">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="login-pass" placeholder="Password">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <a href="#" class="forgot-pass">Forgot Password</a>
+                    <button class="btn-login-submit" id="btn-login-sql">Login</button>
+                    <p class="social-text">or login with social platforms</p>
+                    <div class="social-icons">
+                        <i class="fab fa-facebook"></i>
+                        <i class="fab fa-discord"></i>
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="login-box hidden" id="register-box">
+    <div class="form-section">
+        <h2>Create Account</h2>
+        <div class="input-group">
+            <input type="text" id="reg-fullname" placeholder="Full Name">
+            <i class="fas fa-id-card"></i>
+        </div>
+        <div class="input-group">
+            <input type="email" id="reg-email" placeholder="Email (Gmail only)" required>
+            <i class="fas fa-envelope"></i>
+        </div>
+        <div class="input-group">
+            <input type="password" id="reg-password" placeholder="Password (Max 12)" maxlength="12">
+            <i class="fas fa-lock"></i>
+        </div>
+        <button class="btn-login-submit" id="btn-registro-sql">Sign Up</button>
+        <p class="social-text">or Register with social platforms</p>
+        <div class="social-icons">
+    <i class="fab fa-facebook" id="auth-facebook" style="cursor: pointer;"></i>
+    <i class="fab fa-discord" id="auth-discord" style="cursor: pointer;"></i>
+    <i class="fab fa-linkedin" id="auth-linkedin" style="cursor: pointer;"></i>
+</div>
+    </div>
+    <div class="welcome-section register-welcome">
+        <h2>Join Us!</h2>
+        <p>Already have an account?</p>
+        <button class="btn-register-form" id="show-login">Login</button>
+    </div>
+</div>
+        </div>
+    </div>
+
+    <div class="loader-container" id="loader-ui">
+        <h1>Bienvenidos</h1>
+        <div class="progress-container">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+        <p class="loading-text">Cargando...</p>
+        <span class="percentage" id="percent">0%</span>
+    </div>
+
+    <script src="loader.js"></script>
+    <script src="atomo.js"></script> 
+    <script>
+        // --- Lógica UNIFICADA para envío de datos y modal de confirmación ---
+        const formContacto = document.getElementById('form-contacto');
+        const modalConfirm = document.getElementById('modal-confirmacion');
+
+        if(formContacto) {
+            formContacto.addEventListener('submit', async function(e) {
+                e.preventDefault(); 
+                const datos = {
+                    nombre: document.getElementById('nombre').value.trim(),
+                    correo: document.getElementById('email').value.trim(),
+                    mensaje: document.getElementById('mensaje').value.trim()
+                };
+
+                try {
+                    const response = await fetch('http://localhost:3000/api/contacto', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(datos)
+                    });
+
+                    if (response.ok) {
+                        modalConfirm.classList.add('show');
+                        formContacto.reset();
+                        setTimeout(() => { modalConfirm.classList.remove('show'); }, 4000);
+                    } else {
+                        alert("Error al enviar el mensaje al servidor.");
+                    }
+                } catch (error) {
+                    console.error("Error de conexión:", error);
+                    alert("No se pudo conectar con el servidor.");
+                }
+            });
+        }
+
+        modalConfirm.addEventListener('click', () => { modalConfirm.classList.remove('show'); });
+
+        // --- Funciones de Modal Login/Registro ---
+        function abrirModal() { document.getElementById("modalLogin").style.display = "flex"; }
+        function cerrarModal() { document.getElementById("modalLogin").style.display = "none"; }
+
+        // --- Navegación Suave y Menú Activo ---
+        const navLinks = document.querySelectorAll('.nav-links a, .footer-nav a');
+        const sections = document.querySelectorAll('section[id]');
+
+        // Función para resaltar el menú al hacer scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 150)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current) && current !== '') {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Click suave
+        navLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if(href.startsWith("#")) {
+                    e.preventDefault();
+                    const targetId = href.substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                }
+            });
+        });
+
+        function iniciarCienpies() {
+            var Input = { mouse: { x: window.innerWidth / 2, y: window.innerHeight / 2 } };
+            document.addEventListener("mousemove", function (event) {
+                Input.mouse.x = event.clientX;
+                Input.mouse.y = event.clientY;
+            });
+            var canvas = document.querySelector("canvas") || document.createElement("canvas");
+            if(!canvas.parentNode) document.body.appendChild(canvas);
+            canvas.style.display = "block";
+            var ctx = canvas.getContext("2d");
+            function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+            window.addEventListener("resize", resize); resize();
+
+            class Segment {
+                constructor(parent, size, angle, range, stiffness) {
+                    this.isSegment = true; this.parent = parent;
+                    if (typeof parent.children == "object") parent.children.push(this);
+                    this.children = []; this.size = size; this.relAngle = angle;
+                    this.defAngle = angle; this.absAngle = parent.absAngle + angle;
+                    this.range = range; this.stiffness = stiffness; this.updateRelative(false, true);
+                }
+                updateRelative(iter, flex) {
+                    this.relAngle = this.relAngle - 2 * Math.PI * Math.floor((this.relAngle - this.defAngle) / 2 / Math.PI + 1 / 2);
+                    if (flex) { this.relAngle = Math.min(this.defAngle + this.range / 2, Math.max(this.defAngle - this.range / 2, (this.relAngle - this.defAngle) / this.stiffness + this.defAngle)); }
+                    this.absAngle = this.parent.absAngle + this.relAngle;
+                    this.x = this.parent.x + Math.cos(this.absAngle) * this.size;
+                    this.y = this.parent.y + Math.sin(this.absAngle) * this.size;
+                    if (iter) for (var i = 0; i < this.children.length; i++) this.children[i].updateRelative(iter, flex);
+                }
+                draw(iter) {
+                    ctx.beginPath(); ctx.moveTo(this.parent.x, this.parent.y);
+                    ctx.lineTo(this.x, this.y); ctx.stroke();
+                    if (iter) for (var i = 0; i < this.children.length; i++) this.children[i].draw(true);
+                }
+                follow(iter) {
+                    var x = this.parent.x, y = this.parent.y;
+                    var dist = ((this.x - x) ** 2 + (this.y - y) ** 2) ** 0.5;
+                    this.x = x + this.size * (this.x - x) / dist;
+                    this.y = y + this.size * (this.y - y) / dist;
+                    this.absAngle = Math.atan2(this.y - y, this.x - x);
+                    this.relAngle = this.absAngle - this.parent.absAngle;
+                    this.updateRelative(false, true);
+                    if (iter) for (var i = 0; i < this.children.length; i++) this.children[i].follow(true);
+                }
+            }
+            class LimbSystem {
+                constructor(end, length, speed, creature) {
+                    this.end = end; this.length = Math.max(1, length); this.creature = creature; this.speed = speed;
+                    creature.systems.push(this); this.nodes = []; var node = end;
+                    for (var i = 0; i < length; i++) { this.nodes.unshift(node); node = node.parent; if (!node.isSegment) { this.length = i + 1; break; } }
+                    this.hip = this.nodes[0].parent;
+                }
+                moveTo(x, y) {
+                    this.nodes[0].updateRelative(true, true);
+                    var dist = ((x - this.end.x) ** 2 + (y - this.end.y) ** 2) ** 0.5;
+                    var len = Math.max(0, dist - this.speed);
+                    for (var i = this.nodes.length - 1; i >= 0; i--) {
+                        var node = this.nodes[i]; var ang = Math.atan2(node.y - y, node.x - x);
+                        node.x = x + len * Math.cos(ang); node.y = y + len * Math.sin(ang);
+                        x = node.x; y = node.y; len = node.size;
+                    }
+                    for (var i = 0; i < this.nodes.length; i++) {
+                        var node = this.nodes[i]; node.absAngle = Math.atan2(node.y - node.parent.y, node.x - node.parent.x);
+                        node.relAngle = node.absAngle - node.parent.absAngle;
+                        for (var ii = 0; ii < node.children.length; ii++) {
+                            var childNode = node.children[ii]; if (!this.nodes.includes(childNode)) childNode.updateRelative(true, false);
+                        }
+                    }
+                }
+            }
+            class LegSystem extends LimbSystem {
+                constructor(end, length, speed, creature) {
+                    super(end, length, speed, creature);
+                    this.goalX = end.x; this.goalY = end.y; this.step = 0; this.forwardness = 0;
+                    this.reach = 0.9 * ((this.end.x - this.hip.x) ** 2 + (this.end.y - this.hip.y) ** 2) ** 0.5;
+                    var relAngle = this.creature.absAngle - Math.atan2(this.end.y - this.hip.y, this.end.x - this.hip.x);
+                    relAngle -= 2 * Math.PI * Math.floor(relAngle / 2 / Math.PI + 1 / 2);
+                    this.swing = -relAngle + (2 * (relAngle < 0) - 1) * Math.PI / 2;
+                    this.swingOffset = this.creature.absAngle - this.hip.absAngle;
+                }
+                update() {
+                    this.moveTo(this.goalX, this.goalY);
+                    if (this.step == 0) {
+                        var dist = ((this.end.x - this.goalX) ** 2 + (this.end.y - this.goalY) ** 2) ** 0.5;
+                        if (dist > 1) {
+                            this.step = 1;
+                            this.goalX = this.hip.x + this.reach * Math.cos(this.swing + this.hip.absAngle + this.swingOffset) + (2 * Math.random() - 1) * this.reach / 2;
+                            this.goalY = this.hip.y + this.reach * Math.sin(this.swing + this.hip.absAngle + this.swingOffset) + (2 * Math.random() - 1) * this.reach / 2;
+                        }
+                    } else {
+                        var theta = Math.atan2(this.end.y - this.hip.y, this.end.x - this.hip.x) - this.hip.absAngle;
+                        var dist = ((this.end.x - this.hip.x) ** 2 + (this.end.y - this.hip.y) ** 2) ** 0.5;
+                        var forwardness2 = dist * Math.cos(theta);
+                        var dF = this.forwardness - forwardness2; this.forwardness = forwardness2;
+                        if (dF * dF < 1) {
+                            this.step = 0; this.goalX = this.hip.x + (this.end.x - this.hip.x); this.goalY = this.hip.y + (this.end.y - this.hip.y);
+                        }
+                    }
+                }
+            }
+            class Creature {
+                constructor(x, y, angle, fAccel, fFric, fRes, fThresh, rAccel, rFric, rRes, rThresh) {
+                    this.x = x; this.y = y; this.absAngle = angle;
+                    this.fSpeed = 0; this.fAccel = fAccel; this.fFric = fFric; this.fRes = fRes; this.fThresh = fThresh;
+                    this.rSpeed = 0; this.rAccel = rAccel; this.rFric = rFric; this.rRes = rRes; this.rThresh = rThresh;
+                    this.children = []; this.systems = [];
+                }
+                follow(x, y) {
+                    var dist = ((this.x - x) ** 2 + (this.y - y) ** 2) ** 0.5;
+                    var angle = Math.atan2(y - this.y, x - this.x);
+                    var accel = this.fAccel;
+                    if (this.systems.length > 0) {
+                        var sum = 0; for (var i = 0; i < this.systems.length; sum += this.systems[i].step == 0, i++);
+                        accel *= sum / this.systems.length;
+                    }
+                    this.fSpeed += accel * (dist > this.fThresh); this.fSpeed *= 1 - this.fRes;
+                    this.speed = Math.max(0, this.fSpeed - this.fFric);
+                    var dif = this.absAngle - angle; dif -= 2 * Math.PI * Math.floor(dif / (2 * Math.PI) + 1 / 2);
+                    if (Math.abs(dif) > this.rThresh && dist > this.fThresh) this.rSpeed -= this.rAccel * (2 * (dif > 0) - 1);
+                    this.rSpeed *= 1 - this.rRes;
+                    if (Math.abs(this.rSpeed) > this.rFric) this.rSpeed -= this.rFric * (2 * (this.rSpeed > 0) - 1);
+                    else this.rSpeed = 0;
+                    this.absAngle += this.rSpeed; this.x += this.speed * Math.cos(this.absAngle); this.y += this.speed * Math.sin(this.absAngle);
+                    this.absAngle += Math.PI;
+                    for (var i = 0; i < this.children.length; i++) this.children[i].follow(true);
+                    for (var i = 0; i < this.systems.length; i++) this.systems[i].update();
+                    this.absAngle -= Math.PI; this.draw(true);
+                }
+                draw(iter) {
+                    var r = 4; ctx.beginPath();
+                    ctx.arc(this.x, this.y, r, Math.PI / 4 + this.absAngle, 7 * Math.PI / 4 + this.absAngle);
+                    ctx.lineTo(this.x + r * Math.cos(this.absAngle) * 2 * 0.5, this.y + r * Math.sin(this.absAngle) * 2 * 0.5);
+                    ctx.lineTo(this.x + r * Math.cos(Math.PI / 4 + this.absAngle), this.y + r * Math.sin(Math.PI / 4 + this.absAngle));
+                    ctx.stroke();
+                    if (iter) for (var i = 0; i < this.children.length; i++) this.children[i].draw(true);
+                }
+            }
+            var legNum = 8; var s = 10 / Math.sqrt(legNum);
+            var critter = new Creature(window.innerWidth/2, window.innerHeight/2, 0, s*10, s*2, 0.5, 16, 0.5, 0.085, 0.5, 0.3);
+            var spinal = critter;
+            for (var i = 0; i < 6; i++) {
+                spinal = new Segment(spinal, s * 4, 0, 2, 1.1);
+                for (var ii = -1; ii <= 1; ii += 2) {
+                    var node = new Segment(spinal, s * 3, ii, 0.1, 2);
+                    for (var iii = 0; iii < 3; iii++) node = new Segment(node, s * 0.1, -ii * 0.1, 0.1, 2);
+                }
+            }
+            for (var i = 0; i < legNum; i++) {
+                for (var ii = 0; ii < 6; ii++) {
+                    spinal = new Segment(spinal, s * 4, 0, 1.5, 1.5);
+                    for (var iii = -1; iii <= 1; iii += 2) {
+                        var node = new Segment(spinal, s * 3, iii * 1.5, 0.1, 1.5);
+                        for (var iv = 0; iv < 3; iv++) node = new Segment(node, s * 3, -iii * 0.3, 0.1, 2);
+                    }
+                }
+                for (var ii = -1; ii <= 1; ii += 2) {
+                    var node = new Segment(spinal, s * 12, ii * 0.8, 0, 8);
+                    node = new Segment(node, s * 16, -ii * 0.8, 6.28, 1);
+                    node = new Segment(node, s * 16, ii * 1.5, 3.14, 2);
+                    for (var iii = 0; iii < 4; iii++) new Segment(node, s * 4, (iii / 3 - 0.5) * 1.5, 0.1, 4);
+                    new LegSystem(node, 3, s * 12, critter);
+                }
+            }
+            for (var i = 0; i < 15; i++) {
+                spinal = new Segment(spinal, s * 4, 0, 2, 1.1);
+                for (var ii = -1; ii <= 1; ii += 2) {
+                    var node = new Segment(spinal, s * 3, ii, 0.1, 2);
+                    for (var iii = 0; iii < 3; iii++) node = new Segment(node, s * 3 * (15-i)/15, -ii * 0.1, 0.1, 2);
+                }
+            }
+            setInterval(function () {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.strokeStyle = "white"; ctx.lineWidth = 3;
+                critter.follow(Input.mouse.x, Input.mouse.y);
+            }, 33);
+        }
+
+        window.addEventListener('load', () => {
+            if (typeof gestionarFormularioContacto === 'function') { gestionarFormularioContacto(); }
+        });
+    </script>
+</body>
+</html>

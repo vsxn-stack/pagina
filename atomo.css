@@ -1,0 +1,84 @@
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle at center, #050d21 0%, #000 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.atom-wrapper {
+    position: relative;
+    width: 700px;
+    height: 700px;
+}
+
+/* FOTO DEL NÚCLEO */
+.nucleus {
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 150px; height: 150px;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+.nucleus img {
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    border: 3px solid #00d2ff;
+    object-fit: cover;
+    box-shadow: 0 0 40px rgba(0, 210, 255, 0.6);
+}
+
+.nucleus-glow {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #00d2ff;
+    filter: blur(50px);
+    opacity: 0.2;
+    z-index: -1;
+}
+
+/* ÓRBITAS */
+.atom-svg {
+    width: 100%; height: 100%;
+    overflow: visible;
+}
+
+.orbit-line {
+    fill: none;
+    stroke: #00d2ff;
+    stroke-width: 1.5;
+    opacity: 0.2;
+}
+
+/* LOGOS DE TECNOLOGÍAS */
+foreignObject {
+    overflow: visible;
+}
+
+.tech-logo {
+    width: 50px; /* Tamaño del logo */
+    height: 50px;
+    transform: translate(-50%, -50%);
+    transition: all 0.4s ease;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3)); /* Brillo suave */
+}
+
+/* Al pasar el mouse, el logo crece y brilla más */
+.tech-logo:hover {
+    width: 75px;
+    height: 75px;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.8));
+}
+
+/* Detener rotación al pasar el mouse */
+.orbit-group:hover animateMotion {
+    animation-play-state: paused;
+}
+
+
+
+
